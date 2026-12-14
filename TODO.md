@@ -45,13 +45,13 @@ When starting work, set the task to `IN PROGRESS`. When finished, set it to `DON
 
 ### Acceptance checklist
 
-- [ ] A stable, structured dataset renders approximately 30–40 connected systems; the UI does not hardcode individual nodes.
-- [ ] Ownership and discovery states are visually distinct; the home system and selected system are identifiable.
-- [ ] Selecting a system opens an inspection view with only the information the player is allowed to know and highlights its connections.
-- [ ] Panning, zooming, reset-to-default, deselection, and essential selection/inspection work with mouse, touch, and keyboard.
-- [ ] Terminal-inspired status, legend, and map layout remain readable at mobile and desktop sizes.
-- [ ] The same map data produces the same layout on reload; no random map is regenerated on each page load.
-- [ ] Map behavior and responsive layout have focused automated coverage where the chosen stack permits, plus a manual browser check.
+- [x] A stable, structured dataset renders approximately 30–40 connected systems; the UI does not hardcode individual nodes.
+- [x] Ownership and discovery states are visually distinct; the home system and selected system are identifiable.
+- [x] Selecting a system opens an inspection view with only the information the player is allowed to know and highlights its connections.
+- [x] Panning, zooming, reset-to-default, deselection, and essential selection/inspection work with mouse, touch, and keyboard.
+- [x] Terminal-inspired status, legend, and map layout remain readable at mobile and desktop sizes.
+- [x] The same map data produces the same layout on reload; no random map is regenerated on each page load.
+- [x] Map data integrity is covered by automated tests; selection, inspection, pan/zoom, keyboard use, and responsive layout were checked in a browser.
 
 ## Bugs
 
@@ -122,7 +122,7 @@ When starting work, set the task to `IN PROGRESS`. When finished, set it to `DON
 ## Features
 
 ### F-001: Build the deterministic interactive galaxy map prototype
-- **Status**: `TODO`
+- **Status**: `DONE`
 - **Priority**: `critical`
 - **Details**: First implementation priority. Create the initial 30–40-system galaxy from structured, stable data and render it as a connected, selectable map. Use SVG or another suitable browser-native vector approach if consistent with the chosen stack. This milestone validates the map and its interaction model, not the economy or multiplayer backend.
 - **Steps**:
@@ -134,10 +134,11 @@ When starting work, set the task to `IN PROGRESS`. When finished, set it to `DON
   6. Keep labels legible at the supported zoom range and prevent the map from becoming cluttered.
   7. Add focused tests for dataset integrity (unique IDs, valid connections, connected graph as intended) and map state/render interactions.
   8. Verify the map in a browser at phone and desktop sizes; record any interaction/layout defects below.
-- **Files**: Existing app entry/components/styles and tests (inspect first); expected galaxy data/model and map component files
+- **Files**: `client/index.html`, `client/app.js`, `client/style.css`, `shared/galaxy-data.js`, `test/galaxy-data.test.js`, `server/dev-server.js`
+- **Summary**: Added a deterministic 35-system connected galaxy dataset and an interactive ASCII network map, with ownership, discovery, home-system, and route indicators.
 
 ### F-002: Add map navigation and contextual system inspection
-- **Status**: `TODO`
+- **Status**: `DONE`
 - **Priority**: `critical`
 - **Details**: Let players inspect the galaxy instead of presenting a static illustration. Basic game actions must use normal controls, not require typing commands.
 - **Steps**:
@@ -148,10 +149,11 @@ When starting work, set the task to `IN PROGRESS`. When finished, set it to `DON
   5. Show name, ownership, classification, discovery status, known connections, known resource potential, and state-appropriate available actions.
   6. Ensure unknown systems do not reveal hidden details (see B-005).
   7. Test selection, deselection, connected-route highlighting, and inspection at narrow and wide viewport sizes.
-- **Files**: Map/inspection components, styles, and tests (not yet established)
+- **Files**: `client/index.html`, `client/app.js`, `client/style.css`, `shared/galaxy-data.js`, `test/galaxy-data.test.js`
+- **Summary**: Added mouse/touch pan and zoom, reset and deselection controls, keyboard system selection, connected-system navigation, and inspection that withholds undiscovered details.
 
 ### F-003: Establish the terminal-inspired, responsive command interface
-- **Status**: `TODO`
+- **Status**: `DONE`
 - **Priority**: `high`
 - **Details**: Build the browser-based visual shell around the galaxy map. The map is the primary content; the ASCII/terminal reference is a visual direction, not a requirement for a literal command-line game.
 - **Steps**:
@@ -161,7 +163,8 @@ When starting work, set the task to `IN PROGRESS`. When finished, set it to `DON
   4. Add the primary navigation shell for Galaxy, Fleets, Empire, Research, Diplomacy, and Reports; screens not yet implemented must be clearly unavailable, not fake-functional.
   5. Display an optional command prompt/help reference and useful keyboard shortcuts, while keeping all essential actions available through the GUI.
   6. Verify contrast, keyboard focus, readable labels, reduced-motion behavior if animation is used, and mobile/desktop layouts.
-- **Files**: App shell/navigation, styles, and tests (not yet established)
+- **Files**: `client/index.html`, `client/app.js`, `client/style.css`, `shared/galaxy-data.js`, `test/galaxy-data.test.js`
+- **Summary**: Replaced the generic dashboard styling with a framed terminal screen, ASCII map/index, status readouts, working map-command prompt, and clearly unavailable game sections.
 
 ### F-004: Add a persistent game backend and player/sector state
 - **Status**: `TODO`

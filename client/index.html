@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="VOID SECTOR — interactive galaxy map prototype">
+    <link rel="icon" href="data:,">
+    <title>VOID_SECTOR v0.1 // COMMAND NODE 07</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="terminal-window" id="terminal-screen">
+      <div class="window-titlebar" aria-hidden="true">
+        <span>+-- VOID_SECTOR v0.1</span>
+        <span>COMMAND NODE 07 --+</span>
+      </div>
+
+      <div class="terminal-content">
+        <header class="command-header">
+          <div class="identity-line">
+            <h1>VOID_SECTOR <span>v0.1</span></h1>
+            <span class="node-id">COMMAND NODE 07</span>
+          </div>
+          <p class="operational-line"><span aria-hidden="true">+</span> SYS.STATUS: OPERATIONAL</p>
+          <div class="faction-line">
+            <span>FACTION: FREE COLONIES</span>
+            <span>SECTOR: VEGA-09</span>
+            <span>CYCLE: NOT STARTED</span>
+          </div>
+        </header>
+
+        <div class="ascii-rule" aria-hidden="true">+--------------------------------------------------------------------------+</div>
+
+        <section class="telemetry" aria-label="Gameplay data not initialized">
+          <p>GAME DATA: NOT INITIALIZED</p>
+          <div class="telemetry-values">
+            <span>ENE <b>--</b></span>
+            <span>ALY <b>--</b></span>
+            <span>DAT <b>--</b></span>
+            <span>COMMAND CAPACITY <b>-- / --</b></span>
+            <span>ACTIVE FLEETS <b>--</b></span>
+            <span>PENDING ORDERS <b>--</b></span>
+            <span>UNREAD REPORTS <b>--</b></span>
+          </div>
+        </section>
+
+        <div class="ascii-rule" aria-hidden="true">+--------------------------------------------------------------------------+</div>
+
+        <div class="command-layout">
+          <section class="galaxy-section" aria-labelledby="map-heading">
+            <h2 class="section-heading" id="map-heading">GALACTIC OVERVIEW</h2>
+            <p id="map-instructions" class="sr-only">
+              Select a system code to inspect it. Use plus and minus to zoom, drag empty space to pan,
+              arrow keys to move between connected systems, zero to reset, or Escape to clear selection.
+            </p>
+            <div class="ascii-map-viewport" id="map-viewport">
+              <pre class="ascii-map" id="galaxy-map" role="group" aria-labelledby="map-heading map-instructions"></pre>
+            </div>
+            <div class="map-controls-line">
+              <span>MAP SCALE: <output id="zoom-level">100%</output></span>
+              <div class="map-controls" role="group" aria-label="Map controls">
+                <button type="button" id="zoom-out" title="Zoom out">[ - ]</button>
+                <button type="button" id="zoom-in" title="Zoom in">[ + ]</button>
+                <button type="button" id="reset-map" title="Reset map">[ RESET ]</button>
+              </div>
+            </div>
+
+            <section class="system-directory" aria-labelledby="directory-heading">
+              <h3 class="subheading" id="directory-heading">SYSTEM INDEX / SELECT TO INSPECT</h3>
+              <div class="system-list" id="system-list"></div>
+            </section>
+          </section>
+
+          <aside class="inspection-section" aria-labelledby="inspection-heading">
+            <div class="inspection-heading">
+              <h2 class="section-heading" id="inspection-heading">SYSTEM INSPECTION</h2>
+              <button type="button" id="clear-selection" class="terminal-button">[ CLEAR ]</button>
+            </div>
+            <div id="inspection-content" aria-live="polite" aria-atomic="true"></div>
+            <section class="legend-section" aria-labelledby="legend-heading">
+              <h3 class="subheading" id="legend-heading">OWNERSHIP KEY</h3>
+              <ul id="legend" class="legend"></ul>
+            </section>
+          </aside>
+        </div>
+
+        <div class="ascii-rule" aria-hidden="true">+--------------------------------------------------------------------------+</div>
+
+        <nav class="terminal-nav" aria-label="Game sections">
+          <span class="nav-current" aria-current="page">[1] GALAXY</span>
+          <span>[2] FLEETS <i>UNAVAILABLE</i></span>
+          <span>[3] EMPIRE <i>UNAVAILABLE</i></span>
+          <span>[4] RESEARCH <i>UNAVAILABLE</i></span>
+          <span>[5] DIPLOMACY <i>UNAVAILABLE</i></span>
+          <span>[6] REPORTS <i>UNAVAILABLE</i></span>
+        </nav>
+
+        <form class="command-prompt" id="command-form">
+          <label for="command-input">COMMAND &gt;</label>
+          <input id="command-input" name="command" type="text" autocomplete="off"
+            autocapitalize="off" spellcheck="false" aria-describedby="command-help">
+          <span class="prompt-cursor" aria-hidden="true">_</span>
+        </form>
+        <p class="command-help" id="command-help" aria-live="polite">
+          TYPE HELP FOR AVAILABLE MAP COMMANDS
+        </p>
+        <p class="prototype-note">MAP DATA IS STATIC // GAMEPLAY SYSTEMS NOT YET IMPLEMENTED</p>
+      </div>
+    </main>
+  </body>
+</html>
